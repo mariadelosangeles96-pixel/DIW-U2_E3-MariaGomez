@@ -15,8 +15,8 @@ a { color: #8A5A2B; }
 .titular { font-size: 34px; font-weight: bold; margin-bottom: 12px; }
 .subtitulo { color: #6B5B4E; max-width: 640px; margin: 0 auto 24px; }
 
-.boton { display: inline-block; padding: 10px 18px; background: #C8A27A; color: #FFFFFF; text-decoration: none;
-  border-radius: 4px; cursor: pointer; font-size: 15px; }
+.boton { display: inline-block; padding: 10px 18px; border: 0; background: #C8A27A; color: #FFFFFF; text-decoration: none;
+  border-radius: 4px; cursor: pointer; font-family: inherit; font-size: 15px; }
 
 .bloques { display: flex; gap: 24px; padding: 0 32px 48px; }
 .bloque { flex: 1; min-width: 280px; background: #FFFFFF; padding: 20px; border-radius: 6px; }
@@ -25,7 +25,7 @@ a { color: #8A5A2B; }
 
 .contenido { padding: 32px; }
 .filtros { margin: 16px 0 24px; }
-.filtro { display: inline-block; padding: 6px 14px; margin-right: 8px; border-radius: 16px; background: #FFFFFF; cursor: pointer; font-size: 14px; }
+.filtro { display: inline-block; padding: 6px 14px; margin-right: 8px; border: 0; border-radius: 16px; background: #FFFFFF; cursor: pointer; font-family: inherit; font-size: 14px; }
 .filtro.activo { background: #C8A27A; color: #FFFFFF; }
 
 .catalogo { display: grid; grid-template-columns: repeat(4, 260px); gap: 20px; }

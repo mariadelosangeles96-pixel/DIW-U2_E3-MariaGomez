@@ -24,10 +24,10 @@
   <div class="titular">Tienda</div>
 
   <div class="filtros">
-    <span class="filtro activo">Todo</span>
-    <span class="filtro">Café en grano</span>
-    <span class="filtro">Café molido</span>
-    <span class="filtro">Accesorios</span>
+    <button type="button" class="filtro activo" aria-pressed="true">Todo</button>
+    <button type="button" class="filtro" aria-pressed="false">Café en grano</button>
+    <button type="button" class="filtro" aria-pressed="false">Café molido</button>
+    <button type="button" class="filtro" aria-pressed="false">Accesorios</button>
   </div>
 
   <div class="catalogo">
@@ -37,7 +37,7 @@
       <h4>Etiopía Yirgacheffe</h4>
       <p class="secundario">Origen: Etiopía · Tueste claro · Grano 250 g</p>
       <p class="precio">11,50 €</p>
-      <div class="boton anadir">Añadir al carrito</div>
+      <button type="button" class="boton anadir" aria-label="Añadir al carrito: Etiopía Yirgacheffe 250 g">Añadir al carrito</button>
     </div>
 
     <div class="producto" data-id="2" data-nombre="Colombia Huila 250 g" data-precio="10.90">
@@ -45,7 +45,7 @@
       <h4>Colombia Huila</h4>
       <p class="secundario">Origen: Colombia · Tueste medio · Molido 250 g</p>
       <p class="precio oferta">9,90 € <span class="antes">10,90 €</span></p>
-      <div class="boton anadir">Añadir al carrito</div>
+      <button type="button" class="boton anadir" aria-label="Añadir al carrito: Colombia Huila 250 g">Añadir al carrito</button>
     </div>
 
     <div class="producto" data-id="3" data-nombre="Brasil Cerrado 1 kg" data-precio="34.00">
@@ -53,7 +53,7 @@
       <h4>Brasil Cerrado</h4>
       <p class="secundario">Origen: Brasil · Tueste medio-oscuro · Grano 1 kg</p>
       <p class="precio">34,00 €</p>
-      <div class="boton anadir">Añadir al carrito</div>
+      <button type="button" class="boton anadir" aria-label="Añadir al carrito: Brasil Cerrado 1 kg">Añadir al carrito</button>
     </div>
 
     <div class="producto" data-id="4" data-nombre="Molinillo manual cerámico" data-precio="39.00">
@@ -61,7 +61,7 @@
       <h4>Molinillo manual cerámico</h4>
       <p class="secundario">Accesorio · Muela cerámica regulable</p>
       <p class="precio">39,00 €</p>
-      <div class="boton anadir">Añadir al carrito</div>
+      <button type="button" class="boton anadir" aria-label="Añadir al carrito: Molinillo manual cerámico">Añadir al carrito</button>
     </div>
 
   </div>
@@ -79,7 +79,7 @@
       <input type="text" id="email" placeholder="Correo electrónico *">
       <input type="text" id="cp" placeholder="Código postal *">
       <input type="checkbox" id="privacidad"> Acepto la política de privacidad
-      <div class="boton" id="confirmar">Confirmar pedido</div>
+      <button type="button" class="boton" id="confirmar">Confirmar pedido</button>
     </form>
   </div>
 

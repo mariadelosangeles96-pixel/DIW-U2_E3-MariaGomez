@@ -46,8 +46,12 @@ document.getElementById('lineas-carrito').addEventListener('click', function (e)
 
 document.querySelectorAll('.filtro').forEach(function (f) {
   f.addEventListener('click', function () {
-    document.querySelectorAll('.filtro').forEach(function (x) { x.classList.remove('activo'); });
+    document.querySelectorAll('.filtro').forEach(function (x) {
+      x.classList.remove('activo');
+      x.setAttribute('aria-pressed', 'false');
+    });
     f.classList.add('activo');
+    f.setAttribute('aria-pressed', 'true');
     var t = f.textContent;
     document.querySelectorAll('.producto').forEach(function (p) {
       var txt = p.querySelector('.secundario').textContent;
