@@ -1,6 +1,7 @@
 /* Tostadero Alcor · hoja de estilos de la agencia anterior */
 * { box-sizing: border-box; }
-*:focus { outline: none; }
+:focus-visible { outline: 3px solid #3B2A20; outline-offset: 2px; }
+.cabecera :focus-visible, .pie :focus-visible { outline: 3px solid #F7F1E8; outline-offset: 2px; }
 
 body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F7F1E8; color: #3B2A20; font-size: 16px; }
 a { color: #8A5A2B; }
