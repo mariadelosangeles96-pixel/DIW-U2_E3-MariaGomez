@@ -20,10 +20,21 @@ function pintarCarrito() {
 
 function avisar(texto) {
   var a = document.getElementById('aviso');
-  a.textContent = texto;
-  a.style.display = 'block';
-  setTimeout(function () { a.style.display = 'none'; }, 2500);
+  var t = document.getElementById('aviso-texto');
+  var btn = document.getElementById('cerrar-aviso');
+  t.textContent = texto;
+  a.classList.add('visible');
+  btn.hidden = false;
 }
+
+function cerrarAviso() {
+  var a = document.getElementById('aviso');
+  document.getElementById('aviso-texto').textContent = '';
+  a.classList.remove('visible');
+  document.getElementById('cerrar-aviso').hidden = true;
+}
+
+document.getElementById('cerrar-aviso').addEventListener('click', cerrarAviso);
 
 document.querySelectorAll('.anadir').forEach(function (b) {
   b.addEventListener('click', function () {
@@ -32,7 +43,8 @@ document.querySelectorAll('.anadir').forEach(function (b) {
     if (!carrito[id]) carrito[id] = { nombre: p.dataset.nombre, precio: parseFloat(p.dataset.precio), cantidad: 0 };
     carrito[id].cantidad++;
     pintarCarrito();
-    avisar('Añadido al carrito');
+    document.getElementById('error-pedido').textContent = '';
+    avisar('Añadido al carrito: ' + p.dataset.nombre + ' (' + carrito[id].cantidad + ')');
   });
 });
 
@@ -64,13 +76,52 @@ document.querySelectorAll('.filtro').forEach(function (f) {
   });
 });
 
-document.getElementById('confirmar').addEventListener('click', function () {
-  var ok = true;
-  ['email', 'cp'].forEach(function (id) { document.getElementById(id).classList.remove('error'); });
+function marcarError(campo, idError, mensaje) {
+  var elError = document.getElementById(idError);
+  if (mensaje) {
+    campo.classList.add('error');
+    campo.setAttribute('aria-invalid', 'true');
+    elError.textContent = 'Error: ' + mensaje;
+    return false;
+  }
+  campo.classList.remove('error');
+  campo.removeAttribute('aria-invalid');
+  elError.textContent = '';
+  return true;
+}
+
+document.getElementById('form-registro').addEventListener('submit', function (e) {
+  e.preventDefault();
   var email = document.getElementById('email');
   var cp = document.getElementById('cp');
-  if (email.value.indexOf('@') < 0) { email.classList.add('error'); ok = false; }
-  if (!/^\d{5}$/.test(cp.value)) { cp.classList.add('error'); ok = false; }
-  if (!document.getElementById('privacidad').checked) ok = false;
-  if (ok) avisar('Pedido confirmado. Gracias.');
+  var privacidad = document.getElementById('privacidad');
+  var errorPedido = document.getElementById('error-pedido');
+  errorPedido.textContent = '';
+
+  var okEmail = marcarError(
+    email,
+    'error-email',
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'introduce un correo electrónico válido (ejemplo: nombre@dominio.es).'
+  );
+  var okCp = marcarError(
+    cp,
+    'error-cp',
+    /^\d{5}$/.test(cp.value.trim()) ? '' : 'introduce un código postal de 5 dígitos (ejemplo: 13001).'
+  );
+  var okPrivacidad = marcarError(
+    privacidad,
+    'error-privacidad',
+    privacidad.checked ? '' : 'debes marcar la casilla para aceptar la política de privacidad.'
+  );
+
+  var primero = !okEmail ? email : (!okCp ? cp : (!okPrivacidad ? privacidad : null));
+  if (primero) {
+    primero.focus();
+    return;
+  }
+  if (Object.keys(carrito).length === 0) {
+    errorPedido.textContent = 'Error: añade al menos un producto al carrito antes de confirmar el pedido.';
+    return;
+  }
+  avisar('Pedido confirmado. Gracias.');
 });

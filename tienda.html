@@ -81,23 +81,32 @@
       </div>
       <div class="campo">
         <label for="email">Correo electrónico <span class="obligatorio">(obligatorio)</span></label>
-        <input type="email" id="email" name="email" autocomplete="email" required aria-required="true">
+        <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="error-email">
+        <p class="msg-error" id="error-email"></p>
       </div>
       <div class="campo">
         <label for="cp">Código postal <span class="obligatorio">(obligatorio, 5 dígitos)</span></label>
-        <input type="text" id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" required aria-required="true">
+        <input type="text" id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" required aria-required="true" aria-describedby="error-cp">
+        <p class="msg-error" id="error-cp"></p>
       </div>
-      <div class="campo campo-check">
-        <input type="checkbox" id="privacidad" name="privacidad" required aria-required="true">
-        <label for="privacidad">Acepto la política de privacidad <span class="obligatorio">(obligatorio)</span></label>
+      <div class="campo">
+        <div class="campo-check">
+          <input type="checkbox" id="privacidad" name="privacidad" required aria-required="true" aria-describedby="error-privacidad">
+          <label for="privacidad">Acepto la política de privacidad <span class="obligatorio">(obligatorio)</span></label>
+        </div>
+        <p class="msg-error" id="error-privacidad"></p>
       </div>
-      <button type="button" class="boton" id="confirmar">Confirmar pedido</button>
+      <p class="msg-error" id="error-pedido" role="alert"></p>
+      <button type="submit" class="boton" id="confirmar">Confirmar pedido</button>
     </form>
   </div>
 
 </div>
 
-<div class="aviso" id="aviso"></div>
+<div class="aviso" id="aviso" role="status" aria-live="polite" aria-atomic="true">
+  <span id="aviso-texto"></span>
+  <button type="button" class="cerrar-aviso" id="cerrar-aviso" aria-label="Cerrar aviso" hidden>×</button>
+</div>
 
 <div class="pie">
   <p>Tostadero Alcor · Empresa ficticia creada para la tarea E3 de DIW · <a href="#">Política de privacidad y cookies</a> · <a href="#">Accesibilidad</a></p>

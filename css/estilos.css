@@ -47,12 +47,20 @@ a { color: #8A5A2B; }
 .registro label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 15px; }
 .registro .obligatorio { font-weight: normal; font-size: 13px; }
 .registro input[type=text], .registro input[type=email] { display: block; width: 100%; padding: 10px; border: 1px solid #9A8B7A; font-family: inherit; font-size: 15px; border-radius: 4px; }
-.registro .campo-check { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.registro .campo-check { display: flex; align-items: center; gap: 8px; }
 .registro .campo-check input[type=checkbox] { width: 20px; height: 20px; margin: 0; flex-shrink: 0; }
 .registro .campo-check label { margin-bottom: 0; font-weight: normal; cursor: pointer; }
 .registro input.error { border: 2px solid #A91E1A; }
+.registro input[type=checkbox].error { outline: 2px solid #A91E1A; outline-offset: 2px; }
+.msg-error { margin: 6px 0 0; color: #A91E1A; font-size: 14px; font-weight: bold; }
+.msg-error:empty { display: none; }
 
-.aviso { position: fixed; right: 24px; bottom: 24px; background: #3B2A20; color: #FFFFFF; padding: 12px 18px; border-radius: 4px; display: none; }
+.aviso { position: fixed; right: 24px; bottom: 24px; z-index: 20; display: flex; align-items: center; gap: 12px;
+  background: #3B2A20; color: #FFFFFF; padding: 12px 16px; border-radius: 4px; max-width: calc(100vw - 32px); }
+.aviso:not(.visible) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cerrar-aviso { min-width: 28px; min-height: 28px; border: 1px solid #F7F1E8; border-radius: 4px; background: transparent;
+  color: #FFFFFF; font-size: 18px; line-height: 1; cursor: pointer; }
+.aviso :focus-visible { outline: 3px solid #F7F1E8; outline-offset: 2px; }
 
 .pie { background: #3B2A20; color: #7A6A5C; padding: 20px 32px; font-size: 13px; }
 .pie a { color: #7A6A5C; }
