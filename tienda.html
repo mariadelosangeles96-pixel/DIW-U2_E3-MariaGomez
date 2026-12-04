@@ -75,10 +75,22 @@
   <div class="registro">
     <h4>Crea tu cuenta para finalizar el pedido</h4>
     <form id="form-registro" novalidate>
-      <input type="text" id="nombre" placeholder="Nombre y apellidos">
-      <input type="text" id="email" placeholder="Correo electrónico *">
-      <input type="text" id="cp" placeholder="Código postal *">
-      <input type="checkbox" id="privacidad"> Acepto la política de privacidad
+      <div class="campo">
+        <label for="nombre">Nombre y apellidos</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name">
+      </div>
+      <div class="campo">
+        <label for="email">Correo electrónico <span class="obligatorio">(obligatorio)</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-required="true">
+      </div>
+      <div class="campo">
+        <label for="cp">Código postal <span class="obligatorio">(obligatorio, 5 dígitos)</span></label>
+        <input type="text" id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" required aria-required="true">
+      </div>
+      <div class="campo campo-check">
+        <input type="checkbox" id="privacidad" name="privacidad" required aria-required="true">
+        <label for="privacidad">Acepto la política de privacidad <span class="obligatorio">(obligatorio)</span></label>
+      </div>
       <button type="button" class="boton" id="confirmar">Confirmar pedido</button>
     </form>
   </div>

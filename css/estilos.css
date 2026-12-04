@@ -43,8 +43,14 @@ a { color: #8A5A2B; }
 .cantidad button { width: 18px; height: 18px; padding: 0; font-size: 12px; line-height: 1; border: 1px solid #E6DCCF; background: #FFFFFF; }
 
 .registro { margin-top: 32px; background: #FFFFFF; padding: 20px; border-radius: 6px; max-width: 560px; }
-.registro input[type=text] { display: block; width: 100%; margin-bottom: 12px; padding: 10px; border: 1px solid #E6DCCF; font-size: 15px; }
-.registro input.error { border-color: #D9534F; }
+.registro .campo { margin-bottom: 14px; }
+.registro label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 15px; }
+.registro .obligatorio { font-weight: normal; font-size: 13px; }
+.registro input[type=text], .registro input[type=email] { display: block; width: 100%; padding: 10px; border: 1px solid #9A8B7A; font-family: inherit; font-size: 15px; border-radius: 4px; }
+.registro .campo-check { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.registro .campo-check input[type=checkbox] { width: 20px; height: 20px; margin: 0; flex-shrink: 0; }
+.registro .campo-check label { margin-bottom: 0; font-weight: normal; cursor: pointer; }
+.registro input.error { border: 2px solid #A91E1A; }
 
 .aviso { position: fixed; right: 24px; bottom: 24px; background: #3B2A20; color: #FFFFFF; padding: 12px 18px; border-radius: 4px; display: none; }
 
