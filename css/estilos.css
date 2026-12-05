@@ -64,3 +64,83 @@ a { color: #8A5A2B; }
 
 .pie { background: #3B2A20; color: #7A6A5C; padding: 20px 32px; font-size: 13px; }
 .pie a { color: #7A6A5C; }
+
+
+/* Adaptación a pantallas pequeñas y zoom (WCAG 1.4.10) */
+
+.cabecera {
+  flex-wrap: wrap;
+}
+
+.bloques {
+  flex-wrap: wrap;
+}
+
+.bloque {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.catalogo {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtro {
+  margin-right: 0;
+}
+
+@media (max-width: 760px) {
+  .cabecera {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .logo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .icono-carrito {
+    margin-left: auto;
+  }
+
+  .menu {
+    order: 3;
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+
+  .menu a {
+    margin: 0;
+  }
+
+  .contenido {
+    padding: 24px 16px;
+  }
+
+  .portada {
+    padding: 40px 16px;
+  }
+
+  .pie {
+    padding: 20px 16px;
+  }
+
+  .aviso {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}
+
