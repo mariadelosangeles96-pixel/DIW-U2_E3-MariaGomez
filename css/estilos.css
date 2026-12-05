@@ -40,7 +40,24 @@ a { color: #8A5A2B; }
 .carrito { margin-top: 32px; background: #FFFFFF; padding: 20px; border-radius: 6px; max-width: 560px; }
 .carrito ul { list-style: none; padding: 0; }
 .carrito li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
-.cantidad button { width: 18px; height: 18px; padding: 0; font-size: 12px; line-height: 1; border: 1px solid #E6DCCF; background: #FFFFFF; }
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cantidad button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  border: 1px solid #E6DCCF;
+  background: #FFFFFF;
+  cursor: pointer;
+}
 
 .registro { margin-top: 32px; background: #FFFFFF; padding: 20px; border-radius: 6px; max-width: 560px; }
 .registro .campo { margin-bottom: 14px; }

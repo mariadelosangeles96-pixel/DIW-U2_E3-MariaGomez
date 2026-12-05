@@ -11,8 +11,11 @@ function pintarCarrito() {
     var l = carrito[id];
     total += l.precio * l.cantidad;
     var li = document.createElement('li');
-    li.innerHTML = '<span class="cantidad"><button data-id="' + id + '" data-d="-1">-</button> ' + l.cantidad +
-      ' <button data-id="' + id + '" data-d="1">+</button></span> ' + l.nombre + ' · ' + precioTexto(l.precio * l.cantidad);
+    li.innerHTML = '<span class="cantidad">' +
+      '<button type="button" data-id="' + id + '" data-d="-1" aria-label="Reducir cantidad de ' + l.nombre + '">−</button> ' +
+      l.cantidad +
+      ' <button type="button" data-id="' + id + '" data-d="1" aria-label="Aumentar cantidad de ' + l.nombre + '">+</button>' +
+      '</span> ' + l.nombre + ' · ' + precioTexto(l.precio * l.cantidad);
     ul.appendChild(li);
   });
   document.getElementById('total').textContent = precioTexto(total);
