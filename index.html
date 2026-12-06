@@ -9,51 +9,53 @@
 </head>
 
 <body>
-
-  <div class="cabecera">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+  <header class="cabecera">
     <a href="index.html" class="logo"><img src="img/logo.svg" alt="Tostadero Alcor" width="150" height="44"></a>
-    <div class="menu">
+    <nav class="menu" aria-label="Navegación principal">
       <a href="index.html" class="activo">Inicio</a>
       <a href="tienda.html">Tienda</a>
       <a href="#tueste">El tueste</a>
       <a href="#tiendas">Tiendas</a>
-    </div>
+    </nav>
     <a href="tienda.html#carrito" class="icono-carrito"><img src="img/carrito.svg" alt="Ir al carrito" width="26"
         height="26"></a>
-  </div>
+  </header>
 
-  <div class="portada">
-    <div class="titular">Café de especialidad tostado en lotes pequeños</div>
-    <p class="subtitulo">Tostamos cada semana en Ciudad Real. Del café verde a tu taza en menos de diez días.</p>
-    <a href="tienda.html" class="boton">Ver la tienda</a>
-  </div>
+  <main id="contenido-principal" tabindex="-1">
+    <section class="portada" aria-labelledby="titulo-principal">
+      <h1 class="titular" id="titulo-principal">Café de especialidad tostado en lotes pequeños</h1>
+      <p class="subtitulo">Tostamos cada semana en Ciudad Real. Del café verde a tu taza en menos de diez días.</p>
+      <a href="tienda.html" class="boton">Ver la tienda</a>
+    </section>
 
-  <div class="bloques">
-    <div class="bloque">
-      <img src="img/bloque-marca.svg" alt="">
-      <h4>La marca</h4>
-      <p class="secundario">Un tostadero pequeño que trabaja con cooperativas de origen y paga por encima del precio de
-        mercado.</p>
-      <a href="#">Leer más</a>
-    </div>
-    <div class="bloque" id="tueste">
-      <img src="img/bloque-tueste.svg" alt="">
-      <h4>El tueste</h4>
-      <p class="secundario">Del grano verde a la taza: así decidimos el perfil de tueste de cada origen.</p>
-      <a href="#">Leer más</a>
-    </div>
-    <div class="bloque" id="tiendas">
-      <img src="img/bloque-tiendas.svg" alt="">
-      <h4>Tiendas</h4>
-      <p class="secundario">Encuentra nuestro café en tiendas físicas de tu provincia.</p>
-      <a href="#">Leer más</a>
-    </div>
-  </div>
-
-  <div class="pie">
+    <section class="bloques" aria-label="Información sobre el tostadero">
+      <article class="bloque">
+        <img src="img/bloque-marca.svg" alt="">
+        <h2>La marca</h2>
+        <p class="secundario">Un tostadero pequeño que trabaja con cooperativas de origen y paga por encima del precio
+          de
+          mercado.</p>
+        <a href="#">Leer más</a>
+      </article>
+      <article class="bloque" id="tueste">
+        <img src="img/bloque-tueste.svg" alt="">
+        <h2>El tueste</h2>
+        <p class="secundario">Del grano verde a la taza: así decidimos el perfil de tueste de cada origen.</p>
+        <a href="#">Leer más</a>
+      </article>
+      <article class="bloque" id="tiendas">
+        <img src="img/bloque-tiendas.svg" alt="">
+        <h2>Tiendas</h2>
+        <p class="secundario">Encuentra nuestro café en tiendas físicas de tu provincia.</p>
+        <a href="#">Leer más</a>
+      </article>
+    </section>
+  </main>
+  <footer class="pie">
     <p>Tostadero Alcor · Empresa ficticia creada para la tarea E3 de DIW · <a href="#">Política de privacidad y
         cookies</a> · <a href="#">Accesibilidad</a></p>
-  </div>
+  </footer>
 
 </body>
 
